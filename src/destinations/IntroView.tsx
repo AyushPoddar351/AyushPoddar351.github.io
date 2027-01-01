@@ -78,14 +78,14 @@ export function IntroView({ onBegin, onOpenMap }: IntroViewProps) {
         transition={{ duration: 0.55, delay: 0.22 }}
         style={{
           margin: '2px 0 6px',
-          maxWidth: 590,
+          maxWidth: 620,
           fontSize: '0.94rem',
           lineHeight: 1.65,
           color: 'var(--text-secondary)',
           textShadow: '0 2px 14px rgba(3, 7, 18, 0.9)',
         }}
       >
-        &ldquo;{IDENTITY.philosophy}&rdquo;
+        {IDENTITY.aboutSummary}
       </motion.p>
 
       <motion.div

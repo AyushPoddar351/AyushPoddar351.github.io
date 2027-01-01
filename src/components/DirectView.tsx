@@ -84,8 +84,11 @@ export function DirectView({ onReturnToJourney }: DirectViewProps) {
           <p style={{ fontSize: '1.15rem', color: '#a5f3fc', marginTop: 10, marginBottom: 14 }}>
             {IDENTITY.tagline}
           </p>
-          <p style={{ maxWidth: 720, color: 'var(--text-secondary)', lineHeight: 1.7 }}>
-            {IDENTITY.philosophy}
+          <p style={{ maxWidth: 740, color: 'var(--text-secondary)', lineHeight: 1.7 }}>
+            {IDENTITY.aboutSummary}
+          </p>
+          <p style={{ maxWidth: 720, color: '#cbd5e1', lineHeight: 1.65, fontStyle: 'italic', marginTop: 10 }}>
+            &ldquo;{IDENTITY.philosophy}&rdquo;
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
             {IDENTITY.roles.map((role) => (
@@ -173,7 +176,9 @@ export function DirectView({ onReturnToJourney }: DirectViewProps) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             {EXPERIENCES.map((exp) => (
               <article key={exp.id} className="panel" style={{ padding: 20 }}>
-                <div className="mono-label" style={{ fontSize: '0.64rem' }}>{exp.period}</div>
+                <div className="mono-label" style={{ fontSize: '0.64rem' }}>
+                  {exp.period}{exp.mode ? ` · ${exp.mode}` : ''}
+                </div>
                 <h3 className="display-title" style={{ fontSize: '1.28rem', marginTop: 4 }}>
                   {exp.role} — {exp.company}
                 </h3>

@@ -51,7 +51,7 @@ export function ExperienceView({ onNext }: ExperienceViewProps) {
             Interconnected systems in production
           </h2>
           <p style={{ margin: '5px 0 0', color: 'var(--text-secondary)', fontSize: '0.91rem' }}>
-            Explore the cloud-agnostic MCP architecture at Wipro and applied NLP/vision work at Personifwy.
+            Explore my full-time role and internship at Wipro alongside prior applied NLP/vision work at Personifwy.
           </p>
         </div>
         <button type="button" className="btn-ghost" onClick={onNext}>
@@ -91,7 +91,7 @@ export function ExperienceView({ onNext }: ExperienceViewProps) {
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                 <span className="mono-label" style={{ fontSize: '0.62rem' }}>
-                  {idx === 0 ? 'CURRENT · 2026' : 'PRIOR · 2023'}
+                  {idx === 0 ? 'CURRENT · FULL-TIME' : idx === 1 ? 'INTERNSHIP · 2026' : 'PRIOR · 2023'}
                 </span>
                 <span className="chip" style={{ fontSize: '0.62rem' }}>{exp.period}</span>
               </div>

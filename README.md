@@ -1,6 +1,6 @@
 # Ayush Poddar — The Engineering Journey
 
-An interactive spatial portfolio for **Ayush Poddar** — Graduate AI Engineer (B.E. in AI & ML, DSATM Bengaluru, 2026) exploring agentic systems, Model Context Protocol (MCP), Python backend engineering, cloud data pipelines, academic research, and Robotics & Embodied AI.
+An interactive spatial portfolio for **Ayush Poddar** — Jr. Associate Engineer (Data Engineering) at Wipro Limited (B.E. in AI & ML, DSATM Bengaluru, 2026), exploring agentic systems, Model Context Protocol (MCP), Python backend engineering, cloud data pipelines, academic research, and Robotics & Embodied AI.
 
 Built with **React, TypeScript, Vite, Three.js, and Framer Motion**, deployed automatically to GitHub Pages via GitHub Actions.
 

@@ -13,15 +13,17 @@ export const IDENTITY = {
   fullName: 'Ayush Kumar Poddar',
   headline: "HELLO, I'M AYUSH PODDAR",
   tagline: 'Building intelligent systems. Exploring what comes next.',
-  statusLine: 'Graduate AI Engineer (B.E. AI & ML, 2026) · Bengaluru',
+  statusLine: 'Jr. Associate Engineer (Data Engineering) at Wipro · Bengaluru',
   roles: [
-    'Graduate AI Engineer',
-    'Intelligent Systems Builder',
+    'Jr. Associate Engineer — Wipro',
+    'AI & Data Systems Engineer',
     'Backend & Automation Developer',
     'Specialising Toward Robotics & Embodied AI',
   ],
   philosophy:
     'I enjoy turning ideas into working systems. I want to build intelligent machines and software that can understand, reason, interact, and eventually act in the real world.',
+  aboutSummary:
+    'AI/ML and Data Engineering professional (B.E. AI & ML, 2026) building scalable systems across agentic AI, Model Context Protocol (MCP) integrations, cloud-native AWS data platforms, and retrieval-augmented applications — while developing next toward robotics and embodied AI.',
   location: 'Bengaluru, India',
   email: 'ayushpoddar351@gmail.com',
   linkedin: 'https://linkedin.com/in/ayushpoddar351',
@@ -69,7 +71,7 @@ export const DESTINATIONS: DestinationMeta[] = [
     code: '04',
     label: 'Professional Experience',
     shortLabel: 'Experience',
-    subtitle: 'MCP Architecture & Applied AI Internships',
+    subtitle: 'Full-Time Data Engineering & AI Internships',
     cameraPos: [18, 3.2, -10],
     cameraTarget: [20, 0.5, -22],
     mapPos: { x: 56, y: 28 },
@@ -395,7 +397,7 @@ export const PROJECTS: ProjectItem[] = [
       'Zero-shot LLM task planners lack grounded memory of prior robot execution successes and failures in a specific environment.',
     implementation: [
       'Persistent ChromaDB knowledge base seeded with task experiences using all-MiniLM-L6-v2 embeddings.',
-      'Semantic retrieval feeds the top-2 similar past experiences as context to Ollama (gemma4:31b-cloud).',
+      'Semantic retrieval feeds the top-2 similar past experiences as context to a local Ollama LLM (Gemma4).',
       'ROS 2 Jazzy (rclpy) executor node parses JSON action plans and publishes TwistStamped commands to /cmd_vel.',
       'Outcome logger records user-confirmed success or failure back into ChromaDB to close the continuous learning loop.',
       'Evaluated against a zero-shot baseline across 10 simulated benchmark tasks.',
@@ -463,16 +465,39 @@ export const PROJECTS: ProjectItem[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    id: 'wipro',
+    id: 'wipro-ft',
+    company: 'Wipro Limited',
+    role: 'Jr. Associate Engineer (Data Engineering)',
+    period: 'August 2026 – Present',
+    mode: 'Full-time · Hybrid',
+    summary:
+      'Continuing to contribute to data engineering and AI initiatives at Wipro, building on my internship work across cloud-native data platforms, agentic AI systems, and enterprise automation.',
+    highlights: [
+      'Transitioned from Data Engineering Intern to full-time Jr. Associate Engineer following my January–June 2026 internship.',
+      'Continue contributing to data engineering and AI initiatives spanning cloud-native data platforms, agentic AI systems, and enterprise automation.',
+    ],
+    technologies: [
+      'Data Engineering',
+      'Agentic AI',
+      'MCP',
+      'AWS',
+      'Cloud-Native Pipelines',
+      'Enterprise Automation',
+      'Python',
+    ],
+  },
+  {
+    id: 'wipro-intern',
     company: 'Wipro Limited',
     role: 'Data Engineering Intern',
-    period: 'January 2026 – Present',
+    period: 'January 2026 – June 2026',
+    mode: 'Internship · Hybrid',
     summary:
-      'Architecting cloud-agnostic Model Context Protocol (MCP) infrastructure, event-driven multi-agent AWS data workflows, and governed metadata agents.',
+      'Developed cloud-agnostic Model Context Protocol (MCP) infrastructure, event-driven multi-agent AWS data workflows, and LangGraph metadata governance agents.',
     highlights: [
-      'Architected a cloud-agnostic MCP server (FastMCP + MCP SDK) exposing 35 tools across AWS S3, Glue, Athena, CloudWatch, EMR Serverless, and PostgreSQL via a plugin-based architecture, with 3-layer RBAC policy enforcement and a FastAPI REST interface serving 9 specialized data engineering agents.',
-      'Built an event-driven multi-agent data platform on AWS (EventBridge, Lambda, S3) with a subscriber-based broadcaster routing cloud events to schema discovery, data quality, feature drift, and freshness monitoring agents.',
-      'Designed a LangGraph metadata governance agent with human-in-the-loop review, CDE register generation, ownership/lineage tracking, and 15-day cadence-based recertification backed by PostgreSQL.',
+      'Developed an MCP-based integration platform using FastMCP and FastAPI, implementing a plugin-based architecture with 35 tools across AWS S3, Glue, Athena, CloudWatch, EMR Serverless, and PostgreSQL, integrated with 9 specialized data engineering agents and a three-layer RBAC mechanism.',
+      'Contributed to an event-driven multi-agent platform using AWS EventBridge, Lambda, and S3, routing cloud events to specialized agents for schema discovery, data quality assessment, feature drift detection, and data freshness monitoring.',
+      'Developed a metadata governance agent using LangGraph with human-in-the-loop workflows supporting Critical Data Element (CDE) registration, ownership assignment, data lineage tracking, and 15-day recertification cycles backed by PostgreSQL.',
     ],
     technologies: [
       'FastMCP / MCP SDK',
