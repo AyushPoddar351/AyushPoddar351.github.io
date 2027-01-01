@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Ayush Poddar — AI engineer and systems builder working across agentic AI, backend engineering, cloud systems, computer vision and robotics.">
+  <meta property="og:title" content="Ayush Poddar — AI Engineer & Systems Builder">
+  <meta property="og:description" content="Building intelligent systems at the intersection of AI, software and the physical world.">
+  <title>Ayush Poddar — AI Engineer & Systems Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090e1b;--panel:#101829;--panel2:#131f33;--line:#243149;--text:#edf3ff;--muted:#a4b1c7;--cyan:#75e0d0;--blue:#8baeff;--max:1120px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:radial-gradient(ellipse at 80% 0%,#172743 0,transparent 36%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}a:hover{color:var(--cyan)}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .mono,.eyebrow,.tag,.nav a,.meta{font-family:"DM Mono",monospace}
+    header{position:sticky;top:0;z-index:10;background:#090e1be8;backdrop-filter:blur(16px);border-bottom:1px solid #243149}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:-.04em;font-size:18px}.brand span{color:var(--cyan)}
+    .navlinks{display:flex;gap:27px;font-size:12px;color:var(--muted)}.navlinks a{transition:color .2s}
+    .menu{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 11px}
+    .hero{padding:108px 0 88px;display:grid;grid-template-columns:1.25fr .75fr;gap:54px;align-items:center;min-height:570px}
+    .eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+    h1{font-size:clamp(46px,7vw,82px);line-height:1.02;letter-spacing:-.07em;margin:20px 0 24px}
+    h1 span{color:var(--cyan)}.lead{font-size:18px;color:#c0cbe0;max-width:650px;line-height:1.8}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn{padding:12px 18px;border-radius:8px;font-weight:700;font-size:13px;border:1px solid var(--line);display:inline-flex;align-items:center;gap:8px}
+    .btn.primary{background:var(--cyan);color:#07131a;border-color:var(--cyan)}.btn:hover{transform:translateY(-2px)}
+    .hero-card{border:1px solid var(--line);border-radius:18px;padding:26px;background:linear-gradient(145deg,#14243a,#0e1728);box-shadow:0 28px 80px #0005}
+    .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);display:inline-block;margin-right:8px;box-shadow:0 0 15px var(--cyan)}
+    .meta{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+    .focus{font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-.04em;margin-bottom:18px}
+    .focus small{display:block;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:0;margin-top:7px}
+    .stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}.tag{font-size:10px;color:#c9d6e9;border:1px solid #34445d;padding:6px 9px;border-radius:5px}
+    section{padding:82px 0;border-top:1px solid #1d2a40}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}
+    h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.055em;line-height:1.1;margin:9px 0 0}.section-note{color:var(--muted);max-width:440px;font-size:13px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}.about-grid p{color:#b7c4d9;margin:0 0 16px}
+    .principles{display:grid;gap:12px}.principle{padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+    .principle strong{display:block;font-size:13px;margin-bottom:4px}.principle span{font-size:12px;color:var(--muted)}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .project{padding:23px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#111c2e,#0d1524);display:flex;flex-direction:column;min-height:230px;transition:.2s}
+    .project:hover{border-color:#577d8a;transform:translateY(-3px)}.project .meta{color:var(--cyan)}
+    .project h3{font-size:19px;letter-spacing:-.03em;margin:14px 0 8px}.project p{font-size:13px;color:var(--muted);margin:0 0 18px}
+    .project .stack{margin-top:auto}.project .repo{font-size:12px;color:var(--cyan);margin-top:16px}
+    .experience{display:grid;gap:14px}.role{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:22px 0;border-bottom:1px solid var(--line)}
+    .role .date{font:11px "DM Mono",monospace;color:var(--cyan)}.role h3{margin:0 0 4px;font-size:17px}.role .where{font-size:12px;color:var(--muted);margin-bottom:10px}.role p{font-size:13px;color:#b7c4d9;margin:0}
+    .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.skill{padding:20px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+    .skill h3{font-size:13px;margin:0 0 12px}.skill p{font-size:12px;color:var(--muted);margin:0;line-height:1.9}
+    .research-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.paper{padding:20px;border-left:2px solid var(--cyan);background:var(--panel)}
+    .paper h3{font-size:14px;margin:0 0 7px}.paper p{font-size:12px;color:var(--muted);margin:0}.award{color:var(--cyan);font:10px "DM Mono",monospace;margin-top:10px}
+    .direction{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:30px;border:1px solid #36516a;border-radius:14px;background:linear-gradient(120deg,#12243a,#101a2b)}
+    .direction h3{font-size:22px;letter-spacing:-.04em;margin:0 0 8px}.direction p{font-size:13px;color:var(--muted);margin:0;max-width:700px}
+    footer{padding:55px 0 35px}.contact{display:flex;justify-content:space-between;gap:24px;align-items:center}.contact h2{margin-bottom:12px}.contact p{color:var(--muted);font-size:13px}.links{display:flex;gap:17px;flex-wrap:wrap;font:11px "DM Mono",monospace;color:var(--cyan)}
+    .copyright{border-top:1px solid var(--line);margin-top:42px;padding-top:20px;color:#74839b;font:10px "DM Mono",monospace;display:flex;justify-content:space-between}
+
+    /* Interactive journey experience */
+    .journey-hero{min-height:650px;padding-top:84px;padding-bottom:82px;grid-template-columns:1fr 1fr;gap:34px}
+    .journey-hint{display:flex;align-items:center;gap:10px;margin-top:38px;color:var(--cyan);font:10px "DM Mono",monospace;letter-spacing:.13em}
+    .pulse{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px #75e0d01c,0 0 15px var(--cyan)}
+    .hint-line{height:1px;width:65px;background:linear-gradient(90deg,var(--cyan),transparent)}
+    .journey-map{height:490px;position:relative;display:grid;place-items:center;isolation:isolate}
+    .map-orbit{position:absolute;border:1px solid #31435b;border-radius:50%;transform:rotate(-22deg)}
+    .orbit-one{width:390px;height:250px}.orbit-two{width:470px;height:330px;transform:rotate(28deg);border-style:dashed;opacity:.55}
+    .map-center{width:130px;height:130px;border:1px solid #527080;border-radius:50%;background:radial-gradient(circle,#1d3b4b,#101829 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;z-index:2;box-shadow:0 0 70px #75e0d01c}
+    .center-mark{font-size:35px;font-weight:800;letter-spacing:-.1em;color:var(--cyan)}.map-center .meta{font-size:9px}
+    .journey-node{position:absolute;z-index:3;text-align:left;background:#101b2d;border:1px solid #34465f;color:var(--text);padding:13px 15px;border-radius:10px;min-width:175px;cursor:pointer;box-shadow:0 12px 35px #0005;transition:transform .2s,border-color .2s,background .2s}
+    .journey-node:hover,.journey-node:focus-visible{transform:translateY(-4px);border-color:var(--cyan);background:#17283a;outline:none}
+    .journey-node strong{display:block;font-size:13px;margin:5px 0 1px}.journey-node small{display:block;color:var(--muted);font-size:10px}
+    .node-number{font:9px "DM Mono",monospace;color:var(--cyan)}.node-arrow{position:absolute;right:13px;top:12px;color:var(--cyan)}
+    .node-work{top:8%;left:4%}.node-about{top:8%;right:0}.node-research{bottom:9%;left:0}.node-contact{bottom:8%;right:0}
+    .map-caption{position:absolute;bottom:0;letter-spacing:.16em;color:#75849c;font-size:9px}
+    .journey-track{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0d1524}
+    .track-inner{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;overflow-x:auto}
+    .track-inner>a{font:9px "DM Mono",monospace;letter-spacing:.06em;color:#8e9db4;white-space:nowrap;transition:color .2s}
+    .track-inner>a i{font-style:normal;color:var(--cyan);margin-right:5px}
+    .track-inner>a.active,.track-inner>a:hover{color:var(--text)}
+    .track-connector{height:1px;min-width:15px;flex:1;background:linear-gradient(90deg,#40536c,#26344a)}
+    .chapter-next{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;margin-top:35px;border:1px solid var(--line);border-radius:10px;background:#101a2a;transition:border-color .2s,transform .2s}
+    .chapter-next:hover{border-color:var(--cyan);transform:translateY(-2px)}
+    .chapter-next .meta{color:var(--cyan);font-size:9px}.chapter-next strong{font-size:13px}.chapter-next b{color:var(--cyan);font-size:18px;margin-left:8px}
+    section{scroll-margin-top:90px}
+    .section-arrive{animation:arrive .7s ease both}
+    @keyframes arrive{from{opacity:.55;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:76px 0 60px;gap:32px}.journey-hero{padding-top:64px}.journey-map{height:430px}.orbit-one{width:320px;height:220px}.orbit-two{width:370px;height:290px}.journey-node{min-width:150px;padding:11px}.node-work{left:0}.node-about{right:0}.node-research{left:0}.node-contact{right:0}.navlinks{display:none;position:absolute;top:71px;left:0;right:0;background:#090e1b;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;gap:16px}.navlinks.open{display:flex}.menu{display:block}.about-grid,.projects,.research-grid{grid-template-columns:1fr}.skills{grid-template-columns:1fr 1fr}.role{grid-template-columns:1fr;gap:7px}.section-head{display:block}.section-note{margin-top:12px}.direction{grid-template-columns:1fr}.contact{display:block}.links{margin-top:22px}}
+    @media(max-width:430px){.wrap{width:min(var(--max),calc(100% - 30px))}.skills{grid-template-columns:1fr}.journey-map{height:390px}.journey-node{min-width:137px;padding:9px}.journey-node strong{font-size:11px}.journey-node small{font-size:9px}.orbit-one{width:270px;height:190px}.orbit-two{width:310px;height:250px}.map-center{width:105px;height:105px}h1{font-size:48px}.hero-card{padding:20px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#home">AYUSH<span>.</span></a>
+  <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+    <a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#experience">EXPERIENCE</a><a href="#research">RESEARCH</a><a href="#contact">CONTACT</a>
+  </nav>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks">MENU</button>
+</div></header>
+<main>
+  <div class="wrap hero journey-hero" id="home">
+    <div class="hero-copy">
+      <div class="eyebrow">A PERSONAL ENGINEERING JOURNEY</div>
+      <h1>Ideas become<br><span>systems.</span></h1>
+      <p class="lead">I’m Ayush Poddar. I build intelligent software, explore how systems work, and keep moving toward robotics and embodied AI. This portfolio is designed as a journey — choose a path and explore the work behind it.</p>
+      <div class="journey-hint"><span class="pulse"></span> CHOOSE A PATH TO BEGIN <span class="hint-line"></span></div>
+    </div>
+    <div class="journey-map" aria-label="Choose a portfolio journey">
+      <div class="map-orbit orbit-one"></div><div class="map-orbit orbit-two"></div>
+      <div class="map-center"><span class="center-mark">AP</span><span class="meta">THE BUILDER</span></div>
+      <button class="journey-node node-work" data-go="work"><span class="node-number">01</span><strong>What I build</strong><small>Projects & systems</small><span class="node-arrow">↗</span></button>
+      <button class="journey-node node-about" data-go="about"><span class="node-number">02</span><strong>Who I am</strong><small>Approach & story</small><span class="node-arrow">↗</span></button>
+      <button class="journey-node node-research" data-go="research"><span class="node-number">03</span><strong>What I explore</strong><small>Research & robotics</small><span class="node-arrow">↗</span></button>
+      <button class="journey-node node-contact" data-go="contact"><span class="node-number">04</span><strong>Build together</strong><small>Connect & collaborate</small><span class="node-arrow">↗</span></button>
+      <div class="map-caption meta">SELECT A DESTINATION</div>
+    </div>
+  </div>
+
+  <div class="journey-track"><div class="wrap track-inner">
+    <span class="meta">YOUR ROUTE</span>
+    <a href="#about" data-step="about"><i>01</i> THE PERSON</a>
+    <span class="track-connector"></span>
+    <a href="#work" data-step="work"><i>02</i> THE BUILDS</a>
+    <span class="track-connector"></span>
+    <a href="#experience" data-step="experience"><i>03</i> THE EXPERIENCE</a>
+    <span class="track-connector"></span>
+    <a href="#research" data-step="research"><i>04</i> THE FRONTIER</a>
+    <span class="track-connector"></span>
+    <a href="#contact" data-step="contact"><i>05</i> NEXT CONNECTION</a>
+  </div></div>
+  <section id="about"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">01 — THE PERSON BEHIND THE BUILDS</div><h2>Curious by nature.<br>Engineer by practice.</h2></div></div>
+    <div class="about-grid">
+      <div>
+        <p>I’m pursuing a Bachelor of Engineering in Artificial Intelligence and Machine Learning at Dayananda Sagar Academy of Technology and Management, Bengaluru.</p>
+        <p>I enjoy taking a problem from an idea to a working system: understanding the workflow, designing the backend, connecting models and tools, and making the result usable. I’m especially drawn to the space between AI research and practical engineering.</p>
+        <p>My longer-term direction is robotics and embodied AI — combining perception, reasoning, software, and physical systems to build machines that can understand and act in the world.</p>
+      </div>
+      <div class="principles">
+        <div class="principle"><strong>Build, don't just experiment</strong><span>I value working prototypes, clear interfaces, and systems that can be tested and improved.</span></div>
+        <div class="principle"><strong>Connect the pieces</strong><span>AI becomes more useful when models, tools, data, APIs, and people work together.</span></div>
+        <div class="principle"><strong>Keep exploring</strong><span>From agentic systems today to robotics and embodied intelligence tomorrow.</span></div>
+      </div>
+    </div>
+    <a class="chapter-next" href="#work"><span class="meta">CONTINUE THE JOURNEY · 02</span><strong>Explore the work <b>↘</b></strong></a>
+  </div></section>
+
+  <section id="work"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">02 — SELECTED PROJECTS</div><h2>Things I’ve built.</h2></div><p class="section-note">A selection of AI, backend, data, and robotics-oriented projects. Explore the repositories for implementation details.</p></div>
+    <div class="projects">
+      <article class="project"><div class="meta">AGENTIC AI · E-COMMERCE</div><h3>ShopBuddy</h3><p>An agentic product-assistance system combining retrieval, web search, and tool integration to support natural-language shopping queries.</p><div class="stack"><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">FastAPI</span><span class="tag">MCP</span><span class="tag">AWS</span></div><a class="repo" href="https://github.com/AyushPoddar351" target="_blank" rel="noreferrer">EXPLORE GITHUB ↗</a></article>
+      <article class="project"><div class="meta">COMPUTER VISION · SEARCH</div><h3>Semantic Image Search</h3><p>A multimodal search application using OpenCLIP embeddings and Qdrant for text-to-image and image-to-image retrieval.</p><div class="stack"><span class="tag">OpenCLIP</span><span class="tag">Qdrant</span><span class="tag">FastAPI</span><span class="tag">Streamlit</span></div><a class="repo" href="https://github.com/AyushPoddar351/Semantic-Image-Search" target="_blank" rel="noreferrer">VIEW REPOSITORY ↗</a></article>
+      <article class="project"><div class="meta">DOCUMENT INTELLIGENCE · RAG</div><h3>AI Document Portal</h3><p>A document intelligence application for analysing, comparing, and asking questions across PDF, DOCX, and TXT files.</p><div class="stack"><span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">FAISS</span><span class="tag">FastAPI</span><span class="tag">AWS</span></div><a class="repo" href="https://github.com/AyushPoddar351/AI-Document-Portal" target="_blank" rel="noreferrer">VIEW REPOSITORY ↗</a></article>
+      <article class="project"><div class="meta">RESEARCH AUTOMATION · MULTI-AGENT</div><h3>Research Report Generator</h3><p>A multi-agent research workflow with parallel specialist interviews, human feedback, and report generation in DOCX/PDF formats.</p><div class="stack"><span class="tag">LangGraph</span><span class="tag">FastAPI</span><span class="tag">Tavily</span><span class="tag">Docker</span></div><a class="repo" href="https://github.com/AyushPoddar351" target="_blank" rel="noreferrer">EXPLORE GITHUB ↗</a></article>
+      <article class="project"><div class="meta">ROBOTICS · RETRIEVAL</div><h3>RoboRAG</h3><p>An exploration of retrieval-augmented task planning for robotics, bringing language-model reasoning closer to simulated robot workflows.</p><div class="stack"><span class="tag">ROS 2</span><span class="tag">ChromaDB</span><span class="tag">Ollama</span><span class="tag">Gazebo</span></div><a class="repo" href="https://github.com/AyushPoddar351/RoboRAG" target="_blank" rel="noreferrer">VIEW REPOSITORY ↗</a></article>
+      <article class="project"><div class="meta">DATA ENGINEERING · PIPELINES</div><h3>NASA APOD Data Pipeline</h3><p>A scheduled ETL workflow that extracts NASA Astronomy Picture of the Day data, transforms responses, and loads records into PostgreSQL.</p><div class="stack"><span class="tag">Airflow</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">Python</span></div><a class="repo" href="https://github.com/AyushPoddar351/AirFlow-ETL-with-Postgres-and-API-" target="_blank" rel="noreferrer">VIEW REPOSITORY ↗</a></article>
+    </div>
+    <a class="chapter-next" href="#experience"><span class="meta">CONTINUE THE JOURNEY · 03</span><strong>See the engineering behind it <b>↘</b></strong></a>
+  </div></section>
+
+  <section id="experience"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">03 — PROFESSIONAL EXPERIENCE</div><h2>Learning by building<br>in real environments.</h2></div></div>
+    <div class="experience">
+      <div class="role"><div class="date">JAN 2026 — PRESENT</div><div><h3>Data Engineering Intern</h3><div class="where">Wipro Limited · Remote</div><p>Working on AI-enabled data engineering workflows, including a cloud-agnostic MCP server for AWS service interaction, event-driven data workflows, and policy enforcement for data quality and observability.</p></div></div>
+      <div class="role"><div class="date">JUN 2023 — AUG 2023</div><div><h3>Artificial Intelligence Intern</h3><div class="where">Personifwy · Remote</div><p>Worked on NLP text classification, image-based pet recognition, and landmark detection using deep-learning models and computer-vision techniques.</p></div></div>
+    </div>
+    <a class="chapter-next" href="#research"><span class="meta">CONTINUE THE JOURNEY · 04</span><strong>Explore the ideas I’m pursuing <b>↘</b></strong></a>
+  </div></section>
+
+  <section id="skills"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">04 — TOOLS & TECHNOLOGIES</div><h2>My engineering toolkit.</h2></div></div>
+    <div class="skills">
+      <div class="skill"><h3>AI & LLM Systems</h3><p>LangChain · LangGraph · TensorFlow · PyTorch · Scikit-learn · MCP · RAG · Agent workflows</p></div>
+      <div class="skill"><h3>Backend & APIs</h3><p>Python · FastAPI · Flask · REST APIs · Streamlit · Docker</p></div>
+      <div class="skill"><h3>Cloud & Data</h3><p>AWS · S3 · Glue · Athena · EMR · Lambda · EventBridge · CloudWatch · Airflow</p></div>
+      <div class="skill"><h3>Databases & Retrieval</h3><p>PostgreSQL · MongoDB · MySQL · ChromaDB · FAISS · Qdrant · AstraDB</p></div>
+      <div class="skill"><h3>Programming</h3><p>Python · C · Java · SQL · HTML · CSS</p></div>
+      <div class="skill"><h3>Tools & Practices</h3><p>Git · MLflow · Power BI · Tableau · MATLAB · Workflow automation</p></div>
+    </div>
+  </div></section>
+
+  <section id="research"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">05 — RESEARCH & RECOGNITION</div><h2>Exploring ideas beyond<br>the implementation.</h2></div></div>
+    <div class="research-grid">
+      <article class="paper"><h3>Orchestrated Multi-Agent Investment System (AMISE 5.0)</h3><p>Proposed a coordinated multi-agent approach to investment decision support, spanning market analysis, strategy formulation, and risk assessment.</p><div class="award">BEST PAPER PRESENTATION AWARD</div></article>
+      <article class="paper"><h3>A Survey on Distributed AI Systems: Architectures, Strategies, and Applications (CISES)</h3><p>A survey of distributed AI architectures and deployment approaches, including Ray and federated learning.</p></article>
+      <article class="paper"><h3>A Survey of Signature Recognition Systems: Comparative Analysis of Methods and Techniques</h3><p>A review of signature recognition approaches, including CNNs, HMMs, and hybrid feature extraction techniques.</p></article>
+      <article class="paper"><h3>Signature Recognition and Forgery Detection Using Image Processing Techniques (CVMI)</h3><p>A computer-vision approach to signature verification using similarity measures and image-processing methods.</p></article>
+    </div>
+    <a class="chapter-next" href="#contact"><span class="meta">CONTINUE THE JOURNEY · 05</span><strong>Start a conversation <b>↘</b></strong></a>
+  </div></section>
+
+  <section id="direction"><div class="wrap">
+    <div class="direction"><div><div class="eyebrow">06 — WHAT’S NEXT</div><h3>From intelligent software to embodied intelligence.</h3><p>I’m actively developing my foundations in robotics, C++, simulation, perception, and embodied AI. The goal is to bring together software intelligence and physical systems — and keep building along the way.</p></div><a class="btn" href="https://github.com/AyushPoddar351/robotics-embodied-ai-journey" target="_blank" rel="noreferrer">FOLLOW THE JOURNEY ↗</a></div>
+    <a class="chapter-next" href="#contact"><span class="meta">THE NEXT STEP</span><strong>Let’s build something meaningful <b>↘</b></strong></a>
+  </div></section>
+</main>
+<footer id="contact"><div class="wrap">
+  <div class="contact"><div><div class="eyebrow">LET’S CONNECT</div><h2>Have a problem worth building for?</h2><p>Open to conversations about AI engineering, backend development, intelligent automation, research, and robotics.</p></div><div class="links"><a href="mailto:ayushpoddar351@gmail.com">EMAIL ↗</a><a href="https://www.linkedin.com/in/ayushpoddar351/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="https://github.com/AyushPoddar351" target="_blank" rel="noreferrer">GITHUB ↗</a></div></div>
+  <div class="copyright"><span>© <span id="year"></span> AYUSH PODDAR</span><span>BUILT WITH CURIOSITY & CODE</span></div>
+</div></footer>
+<script>
+  const menu = document.getElementById('menu');
+  const nav = document.getElementById('navlinks');
+  menu.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Every destination node is a deliberate entry point into the portfolio.
+  document.querySelectorAll('[data-go]').forEach(node => {
+    node.addEventListener('click', () => {
+      const destination = document.getElementById(node.dataset.go);
+      if (!destination) return;
+      destination.scrollIntoView({behavior: 'smooth', block: 'start'});
+      destination.classList.remove('section-arrive');
+      requestAnimationFrame(() => destination.classList.add('section-arrive'));
+    });
+  });
+
+  // Highlight the chapter currently being explored.
+  const chapters = ['about', 'work', 'experience', 'research', 'contact'];
+  const chapterLinks = document.querySelectorAll('[data-step]');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        chapterLinks.forEach(link => link.classList.toggle('active', link.dataset.step === entry.target.id));
+      }
+    });
+  }, {rootMargin: '-25% 0px -60% 0px'});
+  chapters.forEach(id => {
+    const section = document.getElementById(id);
+    if (section) observer.observe(section);
+  });
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
