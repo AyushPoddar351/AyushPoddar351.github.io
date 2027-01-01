@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Award, FileText, Github, Info } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Award, FileText, Github } from 'lucide-react';
 import { PUBLICATIONS } from '../data/portfolio';
 
 interface ResearchViewProps {
@@ -185,6 +185,18 @@ export function ResearchView({ onNext }: ResearchViewProps) {
               {selected.title}
             </h3>
 
+            <div
+              style={{
+                fontSize: '0.82rem',
+                color: '#7dd3fc',
+                lineHeight: 1.45,
+                paddingBottom: 10,
+                borderBottom: '1px solid rgba(56, 189, 248, 0.14)',
+              }}
+            >
+              {selected.fullVenue}
+            </div>
+
             <p style={{ margin: 0, color: '#cbd5e1', fontSize: '0.92rem', lineHeight: 1.7 }}>
               {selected.summary}
             </p>
@@ -200,25 +212,6 @@ export function ResearchView({ onNext }: ResearchViewProps) {
                 <a className="btn-primary" href={selected.githubUrl} target="_blank" rel="noreferrer">
                   <Github size={15} aria-hidden="true" /> View Repository <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
-              </div>
-            )}
-
-            {selected.verificationNote && (
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  padding: '9px 12px',
-                  borderRadius: 9,
-                  background: 'rgba(15, 29, 54, 0.6)',
-                  border: '1px solid rgba(148, 163, 184, 0.2)',
-                  fontSize: '0.77rem',
-                  color: 'var(--text-secondary)',
-                }}
-              >
-                <Info size={14} style={{ flexShrink: 0, color: '#fbbf24' }} aria-hidden="true" />
-                <span>{selected.verificationNote}</span>
               </div>
             )}
           </motion.article>

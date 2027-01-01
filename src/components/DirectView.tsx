@@ -10,6 +10,7 @@ import {
   PROJECTS,
   PUBLICATIONS,
   ROBOTICS_PHASES,
+  ROBOTICS_PROGRESS,
 } from '../data/portfolio';
 import { ArchitectureDiagram } from './ArchitectureDiagram';
 
@@ -76,7 +77,7 @@ export function DirectView({ onReturnToJourney }: DirectViewProps) {
       <main style={{ maxWidth: 1080, margin: '0 auto', padding: '44px 20px 80px', display: 'flex', flexDirection: 'column', gap: 56 }}>
         {/* Intro */}
         <section>
-          <div className="mono-label">01 · Introduction</div>
+          <div className="mono-label">01 · Introduction · {IDENTITY.statusLine}</div>
           <h1 className="display-title" style={{ fontSize: 'clamp(2rem, 5vw, 3.3rem)', marginTop: 8 }}>
             {IDENTITY.headline}
           </h1>
@@ -208,6 +209,7 @@ export function DirectView({ onReturnToJourney }: DirectViewProps) {
                   )}
                 </div>
                 <h3 className="display-title" style={{ fontSize: '1.05rem', lineHeight: 1.3 }}>{pub.title}</h3>
+                <div style={{ fontSize: '0.76rem', color: '#7dd3fc', marginTop: 5 }}>{pub.fullVenue}</div>
                 <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{pub.summary}</p>
                 {pub.githubUrl && (
                   <a className="btn-ghost" href={pub.githubUrl} target="_blank" rel="noreferrer">
@@ -221,12 +223,12 @@ export function DirectView({ onReturnToJourney }: DirectViewProps) {
 
         {/* Robotics */}
         <section id="dv-robotics">
-          <div className="mono-label">06 · The Future — Developing Direction</div>
+          <div className="mono-label">06 · The Future — Next Specialisation</div>
           <h2 className="display-title" style={{ fontSize: '1.85rem', marginTop: 6, marginBottom: 10 }}>
             Robotics & Embodied AI
           </h2>
           <p style={{ color: 'var(--text-secondary)', maxWidth: 740, lineHeight: 1.65 }}>
-            I am not presenting myself as a senior robotics engineer — I am actively building toward robotics and embodied AI through a structured 28-week pre-Master&apos;s curriculum (currently 3 / 28 weeks completed).
+            Building on my graduate foundation in AI engineering and multi-agent systems, Robotics and Embodied AI is my next area of specialisation — pursued through a structured {ROBOTICS_PROGRESS.totalWeeks}-week curriculum ({ROBOTICS_PROGRESS.summary}).
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10, marginTop: 14 }}>
             {ROBOTICS_PHASES.map((ph) => (

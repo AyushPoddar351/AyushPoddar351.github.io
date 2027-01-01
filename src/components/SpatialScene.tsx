@@ -62,7 +62,8 @@ export default function SpatialScene({
 
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    const isMobile = width < 768;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75));
     renderer.setSize(width, height);
     renderer.setClearColor(0x030712, 1);
     container.appendChild(renderer.domElement);
@@ -97,8 +98,8 @@ export default function SpatialScene({
     const blue = 0x38bdf8;
     const amber = 0xfbbf24;
 
-    // 1. Background star/telemetry particle cloud (centered uniformly around origin)
-    const starCount = 1100;
+    // 1. Background star/telemetry particle cloud (lighter count on mobile)
+    const starCount = isMobile ? 520 : 1100;
     const starPos = new Float32Array(starCount * 3);
     const fract = (x: number) => x - Math.floor(x);
     for (let i = 0; i < starCount; i++) {
@@ -512,6 +513,13 @@ export default function SpatialScene({
       const dest = DESTINATIONS.find((d) => d.id === destId) ?? DESTINATIONS[0];
       desiredCamPos.set(...dest.cameraPos);
       desiredTarget.set(...dest.cameraTarget);
+
+      // Gently pull camera back on portrait/mobile screens so 3D zones stay framed
+      const isPortrait = (container.clientWidth || window.innerWidth) < (container.clientHeight || window.innerHeight);
+      if (isPortrait) {
+        const pull = desiredCamPos.clone().sub(desiredTarget).multiplyScalar(1.22);
+        desiredCamPos.copy(desiredTarget).add(pull);
+      }
 
       // Zoom camera cleanly to selected project node inside Projects Lab
       if (destId === 'projects' && projId) {

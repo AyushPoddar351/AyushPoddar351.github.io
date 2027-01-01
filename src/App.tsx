@@ -213,7 +213,13 @@ export default function App() {
               <ResearchView onNext={() => navigate('robotics')} />
             )}
             {activeDestination === 'robotics' && (
-              <RoboticsView onNext={() => navigate('connect')} />
+              <RoboticsView
+                onNext={() => navigate('connect')}
+                onInspectRoboRAG={() => {
+                  setActiveProjectId('roborag');
+                  navigate('projects');
+                }}
+              />
             )}
             {activeDestination === 'connect' && (
               <ConnectView onRestart={() => navigate('intro')} />

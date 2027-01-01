@@ -1,6 +1,8 @@
 # Ayush Poddar — The Engineering Journey
 
-An interactive spatial portfolio built with **React, TypeScript, Vite, Three.js, and Framer Motion**, exploring my work in AI engineering, agentic systems, MCP, Python backends, cloud data pipelines, academic research, and my developing direction in robotics and embodied AI.
+An interactive spatial portfolio for **Ayush Poddar** — Graduate AI Engineer (B.E. in AI & ML, DSATM Bengaluru, 2026) exploring agentic systems, Model Context Protocol (MCP), Python backend engineering, cloud data pipelines, academic research, and Robotics & Embodied AI.
+
+Built with **React, TypeScript, Vite, Three.js, and Framer Motion**, deployed automatically to GitHub Pages via GitHub Actions.
 
 ## Local Development
 
@@ -18,18 +20,6 @@ npm run build
 npm run preview
 ```
 
-## GitHub Pages Deployment
+## Live Site
 
-This repository includes `.github/workflows/deploy.yml` to automatically build and deploy `./dist` on pushes to `main`.
-
-In GitHub repository settings:
-1. Go to **Settings → Pages**.
-2. Set **Source** to **GitHub Actions**.
-3. Push to `main` to publish at `https://ayushpoddar351.github.io/`.
-
-## Before Publishing
-
-- Confirm the IEEE CVMI publication year (`2025` vs `2026`).
-- Confirm the Wipro work mode (`Hybrid` vs `Remote`).
-- Review any quantitative resume metrics referenced in project footnotes.
-- Confirm public links and contact details.
+[https://ayushpoddar351.github.io/](https://ayushpoddar351.github.io/)

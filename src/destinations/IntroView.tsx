@@ -39,7 +39,7 @@ export function IntroView({ onBegin, onOpenMap }: IntroViewProps) {
             display: 'inline-block',
           }}
         />
-        Destination 01 · Arrival Core
+        Destination 01 · {IDENTITY.statusLine}
       </motion.div>
 
       <motion.h1

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Briefcase, Cpu } from 'lucide-react';
+import { ArrowRight, Briefcase, Cpu, Layers } from 'lucide-react';
 import { ArchitectureDiagram } from '../components/ArchitectureDiagram';
 import { EXPERIENCES } from '../data/portfolio';
 
@@ -8,9 +8,27 @@ interface ExperienceViewProps {
   onNext: () => void;
 }
 
+const ACCENT_BORDER: Record<string, string> = {
+  cyan: 'rgba(34, 211, 238, 0.65)',
+  teal: 'rgba(20, 184, 166, 0.65)',
+  blue: 'rgba(56, 189, 248, 0.65)',
+  amber: 'rgba(251, 191, 36, 0.65)',
+};
+
 export function ExperienceView({ onNext }: ExperienceViewProps) {
   const [selectedId, setSelectedId] = useState(EXPERIENCES[0].id);
+  const [selectedSubsystemId, setSelectedSubsystemId] = useState(
+    EXPERIENCES[0].subsystems?.[0]?.id ?? '',
+  );
+
   const active = EXPERIENCES.find((e) => e.id === selectedId) ?? EXPERIENCES[0];
+  const activeSubsystem = active.subsystems?.find((s) => s.id === selectedSubsystemId) ?? active.subsystems?.[0];
+
+  const handleSelectRole = (id: string) => {
+    setSelectedId(id);
+    const nextExp = EXPERIENCES.find((e) => e.id === id);
+    setSelectedSubsystemId(nextExp?.subsystems?.[0]?.id ?? '');
+  };
 
   return (
     <div
@@ -33,7 +51,7 @@ export function ExperienceView({ onNext }: ExperienceViewProps) {
             Interconnected systems in production
           </h2>
           <p style={{ margin: '5px 0 0', color: 'var(--text-secondary)', fontSize: '0.91rem' }}>
-            Explore my internships across cloud-agnostic MCP servers, event-driven AWS agents, NLP, and computer vision.
+            Explore the cloud-agnostic MCP architecture at Wipro and applied NLP/vision work at Personifwy.
           </p>
         </div>
         <button type="button" className="btn-ghost" onClick={onNext}>
@@ -60,13 +78,12 @@ export function ExperienceView({ onNext }: ExperienceViewProps) {
               type="button"
               role="tab"
               aria-selected={isSelected}
-              onClick={() => setSelectedId(exp.id)}
+              onClick={() => handleSelectRole(exp.id)}
               className="panel-subtle"
               style={{
                 textAlign: 'left',
                 padding: '15px 18px',
                 cursor: 'pointer',
-                position: 'relative',
                 borderColor: isSelected ? 'rgba(34, 211, 238, 0.7)' : undefined,
                 background: isSelected ? 'rgba(34, 211, 238, 0.12)' : 'rgba(7, 15, 32, 0.75)',
                 transition: 'all 180ms ease',
@@ -103,7 +120,7 @@ export function ExperienceView({ onNext }: ExperienceViewProps) {
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Briefcase size={15} color="#22d3ee" aria-hidden="true" />
                 <span className="mono-label" style={{ fontSize: '0.65rem' }}>
-                  {active.period} · {active.mode}
+                  {active.period}{active.mode ? ` · ${active.mode}` : ''}
                 </span>
               </div>
               <h3 className="display-title" style={{ fontSize: 'clamp(1.3rem, 2.5vw, 1.75rem)', marginTop: 6 }}>
@@ -116,6 +133,82 @@ export function ExperienceView({ onNext }: ExperienceViewProps) {
           </div>
 
           {active.diagram && <ArchitectureDiagram {...active.diagram} />}
+
+          {/* Wipro MCP Interactive Subsystem Inspector */}
+          {active.subsystems && activeSubsystem && (
+            <div
+              style={{
+                borderRadius: 12,
+                padding: 15,
+                background: 'rgba(4, 11, 24, 0.65)',
+                border: '1px solid rgba(34, 211, 238, 0.18)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 12,
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                <span className="mono-label" style={{ fontSize: '0.63rem', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <Layers size={13} aria-hidden="true" /> Interactive Architecture Layers
+                </span>
+                <span className="mono-label" style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>
+                  Select a subsystem
+                </span>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: 8 }}>
+                {active.subsystems.map((sub) => {
+                  const isSel = sub.id === activeSubsystem.id;
+                  return (
+                    <button
+                      key={sub.id}
+                      type="button"
+                      onClick={() => setSelectedSubsystemId(sub.id)}
+                      style={{
+                        textAlign: 'left',
+                        padding: '10px 12px',
+                        borderRadius: 9,
+                        cursor: 'pointer',
+                        background: isSel ? 'rgba(34, 211, 238, 0.12)' : 'rgba(9, 19, 38, 0.65)',
+                        border: `1px solid ${isSel ? ACCENT_BORDER[sub.accent] : 'rgba(148,163,184,0.16)'}`,
+                        transition: 'all 160ms ease',
+                      }}
+                    >
+                      <div className="mono-label" style={{ fontSize: '0.58rem', color: isSel ? '#a5f3fc' : '#94a3b8' }}>
+                        {sub.badge}
+                      </div>
+                      <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '0.88rem', marginTop: 3 }}>
+                        {sub.label}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeSubsystem.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18 }}
+                  style={{
+                    padding: '12px 14px',
+                    borderRadius: 9,
+                    background: 'rgba(6, 15, 32, 0.78)',
+                    borderLeft: `3px solid ${ACCENT_BORDER[activeSubsystem.accent]}`,
+                  }}
+                >
+                  <p style={{ margin: '0 0 6px', fontSize: '0.86rem', color: '#e2e8f0', lineHeight: 1.55 }}>
+                    {activeSubsystem.summary}
+                  </p>
+                  <ul style={{ margin: 0, paddingLeft: 18, fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                    {activeSubsystem.details.map((d) => (
+                      <li key={d}>{d}</li>
+                    ))}
+                  </ul>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          )}
 
           <div>
             <div className="mono-label" style={{ fontSize: '0.62rem', marginBottom: 8, display: 'inline-flex', alignItems: 'center', gap: 6 }}>

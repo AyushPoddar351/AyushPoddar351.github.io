@@ -13,15 +13,16 @@ export const IDENTITY = {
   fullName: 'Ayush Kumar Poddar',
   headline: "HELLO, I'M AYUSH PODDAR",
   tagline: 'Building intelligent systems. Exploring what comes next.',
+  statusLine: 'Graduate AI Engineer (B.E. AI & ML, 2026) · Bengaluru',
   roles: [
-    'AI Engineer',
+    'Graduate AI Engineer',
     'Intelligent Systems Builder',
     'Backend & Automation Developer',
-    'Aspiring Robotics & Embodied AI Researcher',
+    'Specialising Toward Robotics & Embodied AI',
   ],
   philosophy:
     'I enjoy turning ideas into working systems. I want to build intelligent machines and software that can understand, reason, interact, and eventually act in the real world.',
-  location: 'Bangalore, India',
+  location: 'Bengaluru, India',
   email: 'ayushpoddar351@gmail.com',
   linkedin: 'https://linkedin.com/in/ayushpoddar351',
   github: 'https://github.com/AyushPoddar351',
@@ -46,7 +47,7 @@ export const DESTINATIONS: DestinationMeta[] = [
     code: '02',
     label: 'Foundations',
     shortLabel: 'Foundations',
-    subtitle: 'Education, Domains & Engineering Mindset',
+    subtitle: 'Degree, Domains & Engineering Mindset',
     cameraPos: [-16, 4.2, 11],
     cameraTarget: [-16, 1.2, -4],
     mapPos: { x: 27, y: 28 },
@@ -68,7 +69,7 @@ export const DESTINATIONS: DestinationMeta[] = [
     code: '04',
     label: 'Professional Experience',
     shortLabel: 'Experience',
-    subtitle: 'Event-Driven Systems & AI Internships',
+    subtitle: 'MCP Architecture & Applied AI Internships',
     cameraPos: [18, 3.2, -10],
     cameraTarget: [20, 0.5, -22],
     mapPos: { x: 56, y: 28 },
@@ -90,7 +91,7 @@ export const DESTINATIONS: DestinationMeta[] = [
     code: '06',
     label: 'Robotics & Embodied AI',
     shortLabel: 'Future',
-    subtitle: 'Active Pre-Master’s Direction',
+    subtitle: 'Next Specialisation & Research Lab',
     cameraPos: [0, 5.2, 34],
     cameraTarget: [0, 0.2, 22],
     mapPos: { x: 80, y: 34 },
@@ -109,9 +110,9 @@ export const DESTINATIONS: DestinationMeta[] = [
 ];
 
 export const EDUCATION = {
-  degree: 'Bachelor of Engineering in Artificial Intelligence and Machine Learning',
-  institution: 'Dayananda Sagar Academy of Technology and Management, Bangalore',
-  period: '2022 – Present',
+  degree: 'Bachelor of Engineering (B.E.) in Artificial Intelligence and Machine Learning',
+  institution: 'Dayananda Sagar Academy of Technology and Management, Bengaluru',
+  period: 'Graduated: 2026',
   score: 'CGPA: 8.5',
   prior: [
     {
@@ -178,8 +179,8 @@ export const FOUNDATION_CLUSTERS: FoundationCluster[] = [
     title: 'Vision & Foundations',
     category: 'PERCEPTION & CORE',
     summary:
-      'Strong academic grounding in computer vision, image processing, and core programming — now expanding toward C++ and robotics math.',
-    items: ['OpenCLIP', 'OpenCV', 'ResNet / VGG19', 'C', 'Java', 'SQL', 'C++ (learning)', 'Git'],
+      'Engineering foundation in computer vision, image processing, and core programming — now expanding into C++ and robotics mathematics.',
+    items: ['OpenCLIP', 'OpenCV', 'ResNet / VGG19', 'C', 'Java', 'SQL', 'C++', 'Git'],
     accent: '#2dd4bf',
   },
 ];
@@ -232,13 +233,12 @@ export const PROJECTS: ProjectItem[] = [
     implementation: [
       'Self-routing LangGraph Agentic RAG workflow with document relevance grading and automatic query rewriting.',
       'Hybrid retrieval combining AstraDB vector search with DuckDuckGo live web search fallback.',
-      'Model Context Protocol (MCP) tool integration and RAGAS evaluation for context precision.',
+      'Model Context Protocol (MCP) tool integration and RAGAS evaluation setup for context precision checks.',
       'Automated Flipkart data scraping pipeline with Selenium and structured JSON logging.',
       'Containerized FastAPI backend supporting multiple LLMs (Gemini, GPT-4o, Groq) with AWS EKS deployment configuration.',
     ],
     technologies: ['Python', 'LangGraph', 'FastAPI', 'MCP', 'AstraDB', 'RAGAS', 'Docker', 'AWS EKS', 'Selenium'],
     githubUrl: 'https://github.com/AyushPoddar351/E-Commerce-Assistant',
-    note: 'Resume lists 90% relevance scoring on evaluation; confirm metric details before sharing publicly.',
     orbitAngle: 0,
     geometryType: 'octahedron',
     diagram: {
@@ -273,16 +273,15 @@ export const PROJECTS: ProjectItem[] = [
     overview:
       'A multimodal semantic image search engine that maps both natural-language descriptions and reference images into a shared 512-dimensional embedding space for similarity retrieval.',
     problem:
-      'Filename and manual tag searches break down when users want to query large image collections by visual concepts, scenes, or natural descriptions.',
+      'Filename and manual tag searches break down when users want to query image collections by visual concepts, scenes, or natural descriptions.',
     implementation: [
-      'OpenCLIP (ViT-B-32) with PyTorch generates 512-dimensional embeddings for text and images.',
-      'Qdrant vector database performs cosine similarity search with a scalable batch indexing pipeline.',
+      'OpenCLIP (ViT-B-32) with PyTorch generates 512-dimensional embeddings for both text and images.',
+      'Qdrant vector database performs cosine similarity search with a batch indexing pipeline.',
       'LangChain + Google Gemini query translation refines natural-language prompts prior to retrieval.',
       'Modular FastAPI + Uvicorn REST backend paired with a Streamlit interactive UI and structlog JSON observability.',
     ],
     technologies: ['Python', 'OpenCLIP', 'PyTorch', 'Qdrant', 'LangChain', 'Gemini', 'FastAPI', 'Streamlit', 'structlog'],
     githubUrl: 'https://github.com/AyushPoddar351/Semantic-Image-Search',
-    note: 'Resume cites 1000+ indexed images, 90%+ similarity accuracy, and sub-100ms search latency.',
     orbitAngle: Math.PI / 3,
     geometryType: 'icosahedron',
     diagram: {
@@ -322,7 +321,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     technologies: ['Python', 'LangChain', 'LangGraph', 'FAISS', 'FastAPI', 'Groq', 'Gemini', 'Docker', 'AWS ECS Fargate'],
     githubUrl: 'https://github.com/AyushPoddar351/AI-Document-Portal',
-    note: 'Resume reports 90% contextual relevance and sub-3s response time.',
     orbitAngle: (2 * Math.PI) / 3,
     geometryType: 'box',
     diagram: {
@@ -400,11 +398,10 @@ export const PROJECTS: ProjectItem[] = [
       'Semantic retrieval feeds the top-2 similar past experiences as context to Ollama (gemma4:31b-cloud).',
       'ROS 2 Jazzy (rclpy) executor node parses JSON action plans and publishes TwistStamped commands to /cmd_vel.',
       'Outcome logger records user-confirmed success or failure back into ChromaDB to close the continuous learning loop.',
-      'Evaluated against a zero-shot baseline across 10 benchmark tasks (per resume).',
+      'Evaluated against a zero-shot baseline across 10 simulated benchmark tasks.',
     ],
     technologies: ['Python', 'ROS 2 Jazzy', 'Gazebo', 'TurtleBot3', 'ChromaDB', 'Ollama', 'all-MiniLM-L6-v2'],
     githubUrl: 'https://github.com/AyushPoddar351/RoboRAG',
-    note: 'Active simulation-first exploration project linking my AI/RAG background with robotics.',
     orbitAngle: (4 * Math.PI) / 3,
     geometryType: 'torus',
     diagram: {
@@ -444,7 +441,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     technologies: ['Python', 'Apache Airflow', 'Docker', 'Astronomer', 'PostgreSQL', 'NASA APOD API', 'TaskFlow API'],
     githubUrl: 'https://github.com/AyushPoddar351/AirFlow-ETL-with-Postgres-and-API-',
-    note: 'Resume notes 95% pipeline reliability via retry-based fault tolerance.',
     orbitAngle: (5 * Math.PI) / 3,
     geometryType: 'cone',
     diagram: {
@@ -471,7 +467,6 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: 'Wipro Limited',
     role: 'Data Engineering Intern',
     period: 'January 2026 – Present',
-    mode: 'Hybrid / Remote (per resume versions — confirm)',
     summary:
       'Architecting cloud-agnostic Model Context Protocol (MCP) infrastructure, event-driven multi-agent AWS data workflows, and governed metadata agents.',
     highlights: [
@@ -490,8 +485,58 @@ export const EXPERIENCES: ExperienceItem[] = [
       'PostgreSQL',
       'RBAC',
     ],
+    subsystems: [
+      {
+        id: 'mcp-core',
+        label: 'MCP Server Core',
+        badge: '35 Tools · Plugins',
+        summary:
+          'Cloud-agnostic Model Context Protocol server built with FastMCP and the MCP SDK, decoupling agent reasoning from vendor-specific cloud SDKs.',
+        details: [
+          'Plugin-based connectors across AWS S3, Glue, Athena, CloudWatch, EMR Serverless, and PostgreSQL.',
+          'FastAPI REST interface providing uniform tool discovery and execution for 9 specialized data engineering agents.',
+        ],
+        accent: 'cyan',
+      },
+      {
+        id: 'rbac-layer',
+        label: '3-Layer RBAC Policy',
+        badge: 'Access Control',
+        summary:
+          'Policy enforcement layered around tool execution so autonomous agents operate strictly within governed data access boundaries.',
+        details: [
+          'Separates agent roles, tool permissions, and target data service constraints.',
+          'Standardizes auditable execution across shared enterprise data workflows.',
+        ],
+        accent: 'blue',
+      },
+      {
+        id: 'event-broadcaster',
+        label: 'Event-Driven Broadcaster',
+        badge: 'AWS EventBridge',
+        summary:
+          'Subscriber-based AWS event router connecting cloud storage and pipeline events directly to specialized monitoring agents.',
+        details: [
+          'Built with EventBridge, Lambda, and S3 event triggers.',
+          'Routes live events to schema discovery, data quality, feature drift, and freshness monitoring agents.',
+        ],
+        accent: 'teal',
+      },
+      {
+        id: 'governance-agent',
+        label: 'Governance Agent',
+        badge: 'LangGraph · HITL',
+        summary:
+          'Stateful LangGraph workflow keeping metadata ownership, lineage, and critical data element (CDE) registers continuously reviewed.',
+        details: [
+          'Human-in-the-loop review checkpoints before publishing governance updates.',
+          '15-day cadence-based recertification cycle persisted in PostgreSQL.',
+        ],
+        accent: 'amber',
+      },
+    ],
     diagram: {
-      title: 'MCP & Event-Driven Agent Platform (Wipro)',
+      title: 'Cloud-Agnostic MCP & Event-Driven Agent Platform',
       width: 660,
       height: 235,
       nodes: [
@@ -535,7 +580,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Data Augmentation',
     ],
     diagram: {
-      title: 'NLP & Computer Vision Pipelines (Personifwy)',
+      title: 'NLP & Computer Vision Pipelines',
       width: 660,
       height: 180,
       nodes: [
@@ -561,10 +606,12 @@ export const PUBLICATIONS: PublicationItem[] = [
     id: 'amise-multi-agent',
     title: 'Orchestrated Multi-Agent Investment System',
     venue: 'AMISE 5.0',
+    fullVenue:
+      'International Conference on Advanced Multidisciplinary Innovations in Science & Engineering for Industry (AMISE 5.0)',
     year: '2026',
     award: 'Best Paper Presentation Award',
     summary:
-      'Proposed a multi-agent system for intelligent investment decision-making, leveraging coordinated AI agents for market analysis, strategy formulation, and risk assessment. Presented at the International Conference on Advanced Multidisciplinary Innovations in Science & Engineering for Industry (AMISE 5.0).',
+      'Proposed a multi-agent system for intelligent investment decision-making, leveraging coordinated AI agents for market analysis, strategy formulation, and risk assessment.',
     topics: ['Multi-Agent Systems', 'Orchestration', 'Decision Systems'],
     githubUrl: 'https://github.com/AyushPoddar351/Orchestrated-Multi-Agent-Investment-System',
   },
@@ -572,16 +619,18 @@ export const PUBLICATIONS: PublicationItem[] = [
     id: 'cvmi-signature',
     title: 'Signature Recognition and Forgery Detection Using Image Processing Techniques',
     venue: 'IEEE CVMI',
-    year: '2025 / 2026',
+    fullVenue:
+      '4th IEEE International Conference on Computer Vision and Machine Intelligence (CVMI 2025), NIT Rourkela',
+    year: '2025',
     summary:
       'A lightweight, image-processing-based signature verification and forgery detection system combining multiple similarity metrics (SSIM, MSE, histogram comparison, and template matching) with adaptive thresholding to distinguish genuine and forged signatures.',
     topics: ['Computer Vision', 'Image Processing', 'Verification'],
-    verificationNote: 'Year appears as 2025 in concise resume and 2026 in master resume — flagged for confirmation.',
   },
   {
     id: 'cises-distributed-ai',
     title: 'A Survey on Distributed AI Systems: Architectures, Strategies, and Applications',
     venue: 'IEEE CISES',
+    fullVenue: 'IEEE International Conference on Intelligent and Secure Engineering Solutions (CISES 2025)',
     year: '2025',
     summary:
       'A comprehensive literature review on distributed AI architectures, strategies, and applications, covering frameworks like Ray, federated learning, and real-world deployments in energy, healthcare, and autonomous systems.',
@@ -591,12 +640,22 @@ export const PUBLICATIONS: PublicationItem[] = [
     id: 'iarjset-signature-survey',
     title: 'A Survey of Signature Recognition Systems: Comparative Analysis of Methods and Techniques',
     venue: 'IARJSET',
+    fullVenue: 'International Advanced Research Journal in Science, Engineering and Technology (IARJSET 2024)',
     year: '2024',
     summary:
-      'A comparative survey of signature recognition systems examining CNNs, HMMs, and hybrid feature extraction techniques.',
+      'A comparative survey of signature recognition systems examining offline and online verification, feature extraction techniques, CNNs, HMMs, and hybrid classification approaches.',
     topics: ['Survey', 'CNNs & HMMs', 'Pattern Recognition'],
   },
 ];
+
+export const ROBOTICS_PROGRESS = {
+  totalWeeks: 28,
+  completedWeeks: 3,
+  activeWeek: 4,
+  activeWeekLabel: 'Week 4 — Calculus for Robotics',
+  summary: '3 / 28 weeks completed · Week 4 in progress',
+  environment: 'WSL2 · Ubuntu 24.04 · ROS 2 Jazzy · Gazebo',
+};
 
 export const ROBOTICS_PHASES: RoboticsPhase[] = [
   {
@@ -604,7 +663,8 @@ export const ROBOTICS_PHASES: RoboticsPhase[] = [
     weeks: 'Weeks 1–6',
     title: 'Robotics Mathematics & C++',
     status: 'in_progress',
-    detail: 'Weeks 1–3 completed and GitHub-reviewed (2D transforms, 3D chains, kinematics); Week 4 calculus in progress.',
+    detail:
+      'Weeks 1–3 completed and GitHub-reviewed (2D transforms, 3D coordinate chains, kinematics); Week 4 (Calculus for Robotics) currently in progress.',
     topics: ['2D/3D Coordinate Transforms', 'Kinematics', 'Calculus & Probability', 'C++ & PID'],
   },
   {
@@ -636,7 +696,8 @@ export const ROBOTICS_PHASES: RoboticsPhase[] = [
     weeks: 'Weeks 25–28',
     title: 'Flagship: Autonomous Vision-Language Rover',
     status: 'upcoming',
-    detail: 'Planned simulated mobile robot interpreting natural-language instructions, detecting objects, mapping, and navigating.',
+    detail:
+      'Planned simulated mobile robot interpreting natural-language instructions, detecting objects, mapping, and navigating.',
     topics: ['Integration', 'Perception + Language', 'Autonomous Navigation'],
   },
 ];
@@ -691,9 +752,4 @@ export const COLLABORATION_TOPICS = [
 export const EXTRA_INFO = {
   community:
     'Coordinator of Volunteers at Way For Life NGO — contributed to tree-planting initiatives for environmental sustainability.',
-  verificationItems: [
-    'IEEE CVMI publication year shows as 2025 in concise resume and 2026 in master resume.',
-    'Wipro work mode shows as Hybrid in concise resume and Remote in master resume.',
-    'Quantitative resume metrics (90%, 95%, sub-100ms, sub-3s) should be double-checked before public launch.',
-  ],
 };

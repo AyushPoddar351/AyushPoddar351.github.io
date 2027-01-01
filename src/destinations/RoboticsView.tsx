@@ -1,10 +1,16 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Compass, Github, Radar } from 'lucide-react';
-import { IDENTITY, ROBOTICS_DOMAINS, ROBOTICS_PHASES } from '../data/portfolio';
+import { ArrowRight, ArrowUpRight, Compass, Cpu, Github, Radar } from 'lucide-react';
+import {
+  IDENTITY,
+  ROBOTICS_DOMAINS,
+  ROBOTICS_PHASES,
+  ROBOTICS_PROGRESS,
+} from '../data/portfolio';
 
 interface RoboticsViewProps {
   onNext: () => void;
+  onInspectRoboRAG: () => void;
 }
 
 const STATUS_LABEL: Record<string, { text: string; className: string }> = {
@@ -13,9 +19,11 @@ const STATUS_LABEL: Record<string, { text: string; className: string }> = {
   target: { text: 'Long-Term Goal', className: 'chip' },
 };
 
-export function RoboticsView({ onNext }: RoboticsViewProps) {
+export function RoboticsView({ onNext, onInspectRoboRAG }: RoboticsViewProps) {
   const [activePhase, setActivePhase] = useState(1);
-  const progressPct = Math.round((3 / 28) * 100);
+  const progressPct = Math.round(
+    (ROBOTICS_PROGRESS.completedWeeks / ROBOTICS_PROGRESS.totalWeeks) * 100,
+  );
 
   return (
     <div
@@ -34,13 +42,13 @@ export function RoboticsView({ onNext }: RoboticsViewProps) {
       >
         <div>
           <div className="mono-label" style={{ color: '#5eead4', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <Radar size={13} aria-hidden="true" /> Destination 06 · Developing Direction
+            <Radar size={13} aria-hidden="true" /> Destination 06 · Next Specialisation
           </div>
           <h2 className="display-title" style={{ fontSize: 'clamp(1.65rem, 3.8vw, 2.55rem)', marginTop: 4 }}>
             The Future — Robotics &amp; Embodied AI
           </h2>
           <p style={{ margin: '6px 0 0', color: '#cbd5e1', fontSize: '0.92rem', maxWidth: 740, lineHeight: 1.6 }}>
-            This represents where I am heading — not senior robotics experience. I am actively building from first principles through a structured pre-Master&apos;s curriculum in mathematics, C++, ROS 2, simulation, perception, and embodied AI.
+            Building on my graduate foundation in AI engineering, backend automation, and multi-agent systems, Robotics and Embodied AI is my next area of specialisation — pursued from first principles through math, C++, ROS 2, simulation, and perception.
           </p>
         </div>
 
@@ -59,15 +67,15 @@ export function RoboticsView({ onNext }: RoboticsViewProps) {
       <div className="panel" style={{ padding: '14px 18px', marginBottom: 14 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
           <span className="mono-label" style={{ fontSize: '0.64rem', color: '#99f6e4' }}>
-            28-Week Accelerated Curriculum · Simulation-First (WSL2 · Ubuntu 24.04 · ROS 2 Jazzy · Gazebo)
+            {ROBOTICS_PROGRESS.totalWeeks}-Week Curriculum · Simulation-First ({ROBOTICS_PROGRESS.environment})
           </span>
-          <span className="chip chip-teal">3 / 28 Weeks Complete · Week 4 Active</span>
+          <span className="chip chip-teal">{ROBOTICS_PROGRESS.summary}</span>
         </div>
         <div
           role="progressbar"
-          aria-valuenow={3}
+          aria-valuenow={ROBOTICS_PROGRESS.completedWeeks}
           aria-valuemin={0}
-          aria-valuemax={28}
+          aria-valuemax={ROBOTICS_PROGRESS.totalWeeks}
           aria-label="Robotics learning journey progress"
           style={{
             height: 7,
@@ -90,11 +98,38 @@ export function RoboticsView({ onNext }: RoboticsViewProps) {
         </div>
       </div>
 
+      {/* Research Bridge Banner linking RoboRAG */}
+      <div
+        className="panel-subtle"
+        style={{
+          padding: '13px 18px',
+          marginBottom: 14,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 12,
+          flexWrap: 'wrap',
+          borderColor: 'rgba(251, 191, 36, 0.32)',
+          background: 'linear-gradient(90deg, rgba(251, 191, 36, 0.08), rgba(7, 15, 32, 0.78))',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <Cpu size={16} color="#fbbf24" aria-hidden="true" />
+          <div style={{ fontSize: '0.84rem', color: '#e2e8f0' }}>
+            <strong style={{ color: '#fde68a' }}>Bridge Project — RoboRAG:</strong>{' '}
+            Connecting my RAG &amp; agentic AI background directly to ROS 2 + Gazebo robot task planning with experience feedback loops.
+          </div>
+        </div>
+        <button type="button" className="btn-ghost" onClick={onInspectRoboRAG} style={{ borderColor: 'rgba(251,191,36,0.45)', color: '#fef3c7' }}>
+          Inspect RoboRAG in Lab <ArrowRight size={13} aria-hidden="true" />
+        </button>
+      </div>
+
       <div className="two-col-grid">
         {/* 5-Phase Interactive Roadmap */}
         <div className="panel" style={{ padding: 18 }}>
           <div className="mono-label" style={{ fontSize: '0.64rem', marginBottom: 10, color: '#5eead4' }}>
-            Pre-Master&apos;s Roadmap
+            Structured Learning Roadmap
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {ROBOTICS_PHASES.map((ph) => {

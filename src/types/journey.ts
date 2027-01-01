@@ -56,7 +56,6 @@ export interface ProjectItem {
   implementation: string[];
   technologies: string[];
   githubUrl: string;
-  note?: string;
   diagram: {
     width: number;
     height: number;
@@ -67,15 +66,25 @@ export interface ProjectItem {
   geometryType: 'octahedron' | 'icosahedron' | 'torus' | 'dodecahedron' | 'box' | 'cone';
 }
 
+export interface ExperienceSubsystem {
+  id: string;
+  label: string;
+  badge: string;
+  summary: string;
+  details: string[];
+  accent: 'cyan' | 'teal' | 'blue' | 'amber';
+}
+
 export interface ExperienceItem {
   id: string;
   company: string;
   role: string;
   period: string;
-  mode: string;
+  mode?: string;
   summary: string;
   highlights: string[];
   technologies: string[];
+  subsystems?: ExperienceSubsystem[];
   diagram?: {
     title: string;
     width: number;
@@ -89,12 +98,12 @@ export interface PublicationItem {
   id: string;
   title: string;
   venue: string;
+  fullVenue: string;
   year: string;
   summary: string;
   topics: string[];
   award?: string;
   githubUrl?: string;
-  verificationNote?: string;
 }
 
 export interface RoboticsPhase {
