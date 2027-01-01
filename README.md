@@ -1,15 +1,35 @@
-# Ayush Poddar — Portfolio draft
+# Ayush Poddar — The Engineering Journey
 
-A responsive, single-page portfolio built with plain HTML, CSS and JavaScript.
+An interactive spatial portfolio built with **React, TypeScript, Vite, Three.js, and Framer Motion**, exploring my work in AI engineering, agentic systems, MCP, Python backends, cloud data pipelines, academic research, and my developing direction in robotics and embodied AI.
 
-## Preview locally
-Open `index.html` in a browser.
+## Local Development
 
-## Publish with GitHub Pages
-After approval, place `index.html` in the root of `AyushPoddar351.github.io` on the `main` branch. GitHub Pages can then serve it from the repository root.
+```bash
+npm install
+npm run dev
+```
 
-## Before publishing
-- Confirm the selected project repository links and public descriptions.
-- Confirm publication titles, conference names and years.
-- Decide whether to add a downloadable CV.
-- Confirm the contact details and public profile links.
+*(On Windows PowerShell where script execution policy blocks `npm.ps1`, use `npm.cmd`.)*
+
+## Production Build
+
+```bash
+npm run build
+npm run preview
+```
+
+## GitHub Pages Deployment
+
+This repository includes `.github/workflows/deploy.yml` to automatically build and deploy `./dist` on pushes to `main`.
+
+In GitHub repository settings:
+1. Go to **Settings → Pages**.
+2. Set **Source** to **GitHub Actions**.
+3. Push to `main` to publish at `https://ayushpoddar351.github.io/`.
+
+## Before Publishing
+
+- Confirm the IEEE CVMI publication year (`2025` vs `2026`).
+- Confirm the Wipro work mode (`Hybrid` vs `Remote`).
+- Review any quantitative resume metrics referenced in project footnotes.
+- Confirm public links and contact details.
